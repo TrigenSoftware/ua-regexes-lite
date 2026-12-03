@@ -1,11 +1,52 @@
 name: Release
 on:
-  release:
-    types: [created]
+  issue_comment:
+    types: [created, deleted]
+  push:
+    branches:
+      - main
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    name: Publish package
+    name: Context check
+    permissions:
+      contents: read
+    outputs:
+      continue: ${{ steps.check.outputs.continue }}
+      workflow: ${{ steps.check.outputs.workflow }}
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Context check
+        id: check
+        uses: TrigenSoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        with:
+          workflow: check
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+  pull-request:
+    runs-on: ubuntu-latest
+    name: Pull request
+    needs: check
+    if: needs.check.outputs.workflow == 'pull-request'
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Create or update pull request
+        uses: TrigenSoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        with:
+          workflow: pull-request
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+  release:
+    runs-on: ubuntu-latest
+    name: Release
+    needs: check
+    if: needs.check.outputs.workflow == 'release'
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -18,10 +59,10 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
-      - name: Publish
-        run: pnpm publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Release
+        uses: TrigenSoftware/simple-release-action@d6c798a10c91ad1e1c2376b4867c2ddfd94d9978 # v3.0.0
+        with:
+          workflow: release
+          github-token: ${{ secrets.GITHUB_TOKEN }}
