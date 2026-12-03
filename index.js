@@ -3,10 +3,30 @@
  */
 
 /**
- * RE2 has no lookarounds, so the regexes spell out `(?!text)`:
- * the input either ends or differs from `text` at some character,
- * `(?!ab)` is `($|[^a]|a($|[^b]))`.
+ * Create a regex from a raw template, so backslashes need no escaping.
+ * @param {TemplateStringsArray} strings - Template strings.
+ * @param {...string} values - Template values.
+ * @returns {RegExp} Regex.
  */
+/* @__NO_SIDE_EFFECTS__ */
+function regex(strings, ...values) {
+  return new RegExp(String.raw(strings, ...values))
+}
+
+/**
+ * RE2 has no lookarounds, so `(?!text)` is spelled out:
+ * the input either ends or differs from `text` at some character.
+ * @param {string} text - Text that must not follow.
+ * @returns {string} Regex source.
+ */
+/* @__NO_SIDE_EFFECTS__ */
+function notFollowedBy(text) {
+  return [...text].reduceRight((rest, char) => {
+    const escaped = char.replace(/[$()*+\-./?[\\\]^{|}]/g, '\\$&')
+
+    return `($|[^${escaped}]${rest && `|${escaped}${rest}`})`
+  }, '')
+}
 
 /** @type {UserAgentRegex[]} */
 export const regexes = [
@@ -73,11 +93,10 @@ export const regexes = [
   },
   /**
    * Ignore Edge with EdgeHTML engine:
-   * it puts `Edge/<version>` right after `Safari/<version>`,
-   * so the version is not followed by ` Edge/`.
+   * it puts `Edge/<version>` right after `Safari/<version>`.
    */
   {
-    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
+    regex: regex`Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ${notFollowedBy('Edge/')})))`,
     family: 'chrome',
     maxVersion: [
       70,
@@ -188,11 +207,10 @@ export const regexes = [
     family: 'android'
   },
   /**
-   * Ignore IE Mobile 11:
-   * the version is not followed by ` ARM; Trident`.
+   * Ignore IE Mobile 11
    */
   {
-    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);($|[^ ]| ($|[^A]|A($|[^R]|R($|[^M]|M($|[^;]|;($|[^ ]| ($|[^T]|T($|[^r]|r($|[^i]|i($|[^d]|d($|[^e]|e($|[^n]|n($|[^t])))))))))))))/,
+    regex: regex`Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);${notFollowedBy(' ARM; Trident')}`,
     family: 'android',
     version: [
       4,
