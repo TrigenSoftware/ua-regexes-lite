@@ -428,12 +428,10 @@ export function getRegexId(regex) {
   if (regex.version) {
     id += '@'
     version = regex.version
-  } else
-  if (regex.minVersion) {
+  } else if (regex.minVersion) {
     id += '@>='
     version = regex.minVersion
-  } else
-  if (regex.maxVersion) {
+  } else if (regex.maxVersion) {
     id += '@<='
     version = regex.maxVersion
   }

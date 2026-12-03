@@ -1,7 +1,13 @@
 import { deepEqual } from 'assert'
-import { describe, it } from 'node:test'
+import {
+  describe,
+  it
+} from 'node:test'
 import { regexes } from '../index.js'
-import { getRegexId, useragents } from './useragents.js'
+import {
+  getRegexId,
+  useragents
+} from './useragents.js'
 
 describe('regexes', () => {
   useragents.forEach(({ ua, regex }) => {
