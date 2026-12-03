@@ -2,6 +2,21 @@
  * @typedef {import('./index.d').UserAgentRegex} UserAgentRegex
  */
 
+/**
+ * RE2 has no lookarounds, so `(?!text)` is spelled out:
+ * the input either ends or differs from `text` at some character.
+ * @param {string} text - Text that must not follow.
+ * @returns {string} Regex source.
+ */
+/* @__NO_SIDE_EFFECTS__ */
+function notFollowedBy(text) {
+  return [...text].reduceRight((rest, char) => {
+    const escaped = char.replace(/[$()*+\-./?[\\\]^{|}]/g, '\\$&')
+
+    return `($|[^${escaped}]${rest && `|${escaped}${rest}`})`
+  }, '')
+}
+
 /** @type {UserAgentRegex[]} */
 export const regexes = [
   {
@@ -66,10 +81,11 @@ export const regexes = [
     family: 'chrome'
   },
   /**
-   * Ignore Edge with EdgeHTML engine.
+   * Ignore Edge with EdgeHTML engine:
+   * it puts `Edge/<version>` right after `Safari/<version>`.
    */
   {
-    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/(?![\d.]+ Edge\/[\d.]+$))/,
+    regex: /* @__PURE__ */ new RegExp(String.raw`Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ${notFollowedBy('Edge/')})))`),
     family: 'chrome',
     maxVersion: [
       70,
@@ -183,7 +199,7 @@ export const regexes = [
    * Ignore IE Mobile 11
    */
   {
-    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);(?! ARM; Trident)/,
+    regex: /* @__PURE__ */ new RegExp(String.raw`Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);${notFollowedBy(' ARM; Trident')}`),
     family: 'android',
     version: [
       4,

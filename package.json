@@ -58,6 +58,7 @@
     "del-cli": "^8.0.1",
     "nano-staged": "^1.0.2",
     "oxlint": "^1.96.0",
+    "re2js": "^2.10.0",
     "simple-git-hooks": "^2.14.0"
   }
 }
