@@ -3,7 +3,7 @@
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
 [![Node version][node]][node-url]
-[![Install size][size]][size-url]
+[![Bundle size][size]][size-url]
 [![Build status][build]][build-url]
 
 [package]: https://img.shields.io/badge/package-ESM--only-ffe536.svg
@@ -15,8 +15,8 @@
 [node]: https://img.shields.io/node/v/ua-regexes-lite.svg
 [node-url]: https://nodejs.org
 
-[size]: https://packagephobia.com/badge?p=ua-regexes-lite
-[size-url]: https://packagephobia.com/result?p=ua-regexes-lite
+[size]: https://img.shields.io/bundlejs/size/ua-regexes-lite
+[size-url]: https://bundlejs.com/?q=ua-regexes-lite
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/ua-regexes-lite/tests.yml?branch=main
 [build-url]: https://github.com/TrigenSoftware/ua-regexes-lite/actions
