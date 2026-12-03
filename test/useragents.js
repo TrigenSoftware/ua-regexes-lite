@@ -469,6 +469,21 @@ export const useragents = [
     ]
   },
   /**
+   * BlackBerry
+   */
+  {
+    ua: 'Mozilla/5.0 (PlayBook; U; RIM Tablet OS 2.1.0; en-US) AppleWebKit/536.2+ (KHTML like Gecko) Version/7.2.1.0 Safari/536.2+',
+    regex: ['bb']
+  },
+  {
+    ua: 'Mozilla/5.0 (BB10; Touch) AppleWebKit/537.10+ (KHTML, like Gecko) Version/10.0.9.2372 Mobile Safari/537.10+',
+    regex: ['bb']
+  },
+  {
+    ua: 'Mozilla/5.0 (BlackBerry; U; BlackBerry 9900; en) AppleWebKit/534.11+ (KHTML, like Gecko) Version/7.1.0.346 Mobile Safari/534.11+',
+    regex: ['bb']
+  },
+  /**
    * KaiOS
    */
   {
