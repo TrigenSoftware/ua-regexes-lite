@@ -24,6 +24,7 @@
   "engines": {
     "node": ">=14"
   },
+  "sideEffects": false,
   "exports": {
     "types": "./index.d.ts",
     "import": "./index.js"
