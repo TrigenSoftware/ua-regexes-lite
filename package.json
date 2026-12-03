@@ -34,14 +34,15 @@
   },
   "files": [
     "index.js",
-    "index.d.ts"
+    "index.d.ts",
+    "regex.js"
   ],
   "scripts": {
     "clear": "del ./package",
     "prepublishOnly": "run test clear clean-publish",
     "postpublish": "pnpm clear",
     "lint": "oxlint",
-    "test:unit": "node --test ./test/index.test.js",
+    "test:unit": "node --test './test/*.test.js'",
     "test": "run -p lint test:unit",
     "commit": "cz",
     "updateGitHooks": "simple-git-hooks"
