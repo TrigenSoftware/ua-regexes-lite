@@ -29,7 +29,8 @@
     "import": "./index.js"
   },
   "publishConfig": {
-    "directory": "package"
+    "directory": "package",
+    "linkDirectory": false
   },
   "files": [
     "index.js",
@@ -43,9 +44,6 @@
     "test:unit": "node --test ./test/index.test.js",
     "test": "run -p lint test:unit",
     "commit": "cz",
-    "bumpVersion": "standard-version",
-    "createGithubRelease": "simple-github-release",
-    "release": "run bumpVersion [ git push origin main --tags ] createGithubRelease",
     "updateGitHooks": "simple-git-hooks"
   },
   "devDependencies": {
@@ -60,8 +58,6 @@
     "del-cli": "^8.0.1",
     "nano-staged": "^1.0.2",
     "oxlint": "^1.96.0",
-    "simple-git-hooks": "^2.14.0",
-    "simple-github-release": "^1.0.0",
-    "standard-version": "^9.5.0"
+    "simple-git-hooks": "^2.14.0"
   }
 }
