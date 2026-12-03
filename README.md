@@ -23,6 +23,8 @@
 
 A lite useragent regexes collection.
 
+Regexes don't use lookarounds, so they are compatible with [RE2](https://github.com/google/re2/wiki/Syntax) and engines with the same syntax, like Go's `regexp`.
+
 ## Install
 
 ```bash

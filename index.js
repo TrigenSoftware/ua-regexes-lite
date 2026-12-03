@@ -2,6 +2,12 @@
  * @typedef {import('./index.d').UserAgentRegex} UserAgentRegex
  */
 
+/**
+ * RE2 has no lookarounds, so negative lookaheads are spelled out:
+ * the input either ends or differs from the text at some character,
+ * `(?!ab)` is `($|[^a]|a($|[^b]))`.
+ */
+
 /** @type {UserAgentRegex[]} */
 export const regexes = [
   {
@@ -66,10 +72,12 @@ export const regexes = [
     family: 'chrome'
   },
   /**
-   * Ignore Edge with EdgeHTML engine.
+   * Ignore Edge with EdgeHTML engine:
+   * it puts `Edge/<version>` right after `Safari/<version>`.
+   * The part after `Safari\/` is spelled out `(?![\d.]+ Edge\/)`.
    */
   {
-    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/(?![\d.]+ Edge\/[\d.]+$))/,
+    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
     family: 'chrome',
     maxVersion: [
       70,
@@ -180,10 +188,11 @@ export const regexes = [
     family: 'android'
   },
   /**
-   * Ignore IE Mobile 11
+   * Ignore IE Mobile 11.
+   * The part after `;` is spelled out `(?! ARM; Trident)`.
    */
   {
-    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);(?! ARM; Trident)/,
+    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);($|[^ ]| ($|[^A]|A($|[^R]|R($|[^M]|M($|[^;]|;($|[^ ]| ($|[^T]|T($|[^r]|r($|[^i]|i($|[^d]|d($|[^e]|e($|[^n]|n($|[^t])))))))))))))/,
     family: 'android',
     version: [
       4,

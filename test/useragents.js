@@ -88,6 +88,23 @@ export const useragents = [
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18363',
     regex: ['edge', 'chrome']
   },
+  {
+    ua: 'Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Mobile Safari/537.36 Edge/15.15063',
+    regex: [
+      'edge',
+      'chrome',
+      'android',
+      'android@4.0.0',
+      'and_chr'
+    ]
+  },
+  /**
+   * Edge on EdgeHTML with a token after the Edge version (WebPageTest)
+   */
+  {
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.140 Safari/537.36 Edge/17.17134 PTST/180809.120801',
+    regex: ['edge', 'chrome']
+  },
   /**
    * Edge on Chromium
    */
@@ -290,6 +307,13 @@ export const useragents = [
     regex: ['android', 'android@4.0.0']
   },
   /**
+   * Android without a space after the version
+   */
+  {
+    ua: 'Mozilla/5.0 (Linux; U; Android 4.0.3;ko-kr; LG-L160L Build/IML74K) AppleWebkit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30',
+    regex: ['android', 'android@4.0.0']
+  },
+  /**
    * Opera Mobile
    */
   {
@@ -333,6 +357,42 @@ export const useragents = [
    */
   {
     ua: 'Mozilla/5.0 (Linux; Android 12; SM-S901B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.97 Mobile Safari/537.36',
+    regex: [
+      'chrome',
+      'chrome@<=70',
+      'android',
+      'android@4.0.0',
+      'and_chr'
+    ]
+  },
+  /**
+   * Edge on Android
+   */
+  {
+    ua: 'Mozilla/5.0 (Linux; Android 8.1.0; Pixel Build/OPM4.171019.021.D1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.109 Mobile Safari/537.36 EdgA/42.0.0.2057',
+    regex: [
+      'chrome',
+      'chrome@<=70',
+      'android',
+      'android@4.0.0',
+      'and_chr'
+    ]
+  },
+  /**
+   * Android in-app browsers with tokens after the Safari version
+   */
+  {
+    ua: 'Mozilla/5.0 (Linux; Android 8.0.0; SM-G950F Build/R16NW; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/62.0.3202.84 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/151.0.0.43.95;]',
+    regex: [
+      'chrome',
+      'chrome@<=70',
+      'android',
+      'android@4.0.0',
+      'and_chr'
+    ]
+  },
+  {
+    ua: 'Mozilla/5.0 (Linux; Android 7.0; SM-G930F Build/NRD90M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/64.0.3282.137 Mobile Safari/537.36 Instagram 37.0.0.21.97 Android (24/7.0; 480dpi; 1080x1920; samsung; SM-G930F; herolte; samsungexynos8890; ru_RU; 98288242)',
     regex: [
       'chrome',
       'chrome@<=70',
