@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.2.1...v1.3.0) (2026-12-03)
+
+### Features
+
+* make regexes compatible with RE2 ([#63](https://github.com/TrigenSoftware/ua-regexes-lite/issues/63)) ([e78bcc1](https://github.com/TrigenSoftware/ua-regexes-lite/commit/e78bcc12cbd89a184871218cf6bced391331be57))
+
+### Bug Fixes
+
+* mark package as side-effect free ([#64](https://github.com/TrigenSoftware/ua-regexes-lite/issues/64)) ([0713399](https://github.com/TrigenSoftware/ua-regexes-lite/commit/0713399ba3409fcc88fe2d2262af93799c27ab35))
+* remove super-linear backtracking from regexes ([#66](https://github.com/TrigenSoftware/ua-regexes-lite/issues/66)) ([0bb2ac8](https://github.com/TrigenSoftware/ua-regexes-lite/commit/0bb2ac869bbd4ae5caba20a550a25705419310f4)), references [browserslist/browserslist-useragent-regexp#753](https://github.com/browserslist/browserslist-useragent-regexp/issues/753)
+* use default export condition to allow require ([#67](https://github.com/TrigenSoftware/ua-regexes-lite/issues/67)) ([94165d8](https://github.com/TrigenSoftware/ua-regexes-lite/commit/94165d8157ee948decee8577fa61042e1dd2a765))
+
 ### [1.2.1](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.2.0...v1.2.1) (2023-12-24)
 
 
