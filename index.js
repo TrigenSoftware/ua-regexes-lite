@@ -77,7 +77,7 @@ export const regexes = [
    * The part after `Safari\/` is spelled out `(?![\d.]+ Edge\/)`.
    */
   {
-    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)([\d.]+$|.*Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
+    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)(\.[\d.]*$|.{0,300}Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
     family: 'chrome',
     maxVersion: [
       70,
@@ -91,14 +91,14 @@ export const regexes = [
    * GNOME Web (X11) is based on WebKit and should be detected as Safari
    */
   {
-    regex: /(Maci|X11).+ Version\/(\d+)\.(\d+)([.,](\d+)|)( \(\w+\)|)( Mobile\/\w+|) Safari\//,
+    regex: /(Maci|X11).{1,300} Version\/(\d+)\.(\d+)([.,](\d+)|)( \(\w+\)|)( Mobile\/\w+|) Safari\//,
     family: 'safari'
   },
   /**
    * Presto Opera
    */
   {
-    regex: /Opera\/9\.80.+Version\/(\d+)\.(\d+)(\.(\d+)|)/,
+    regex: /Opera\/9\.80.{1,300}Version\/(\d+)\.(\d+)(\.(\d+)|)/,
     family: 'opera',
     maxVersion: [
       12,
@@ -110,7 +110,7 @@ export const regexes = [
    * Chromium based Opera
    */
   {
-    regex: /Chrome.+OPR\/(\d+)\.(\d+)\.(\d+)/,
+    regex: /Chrome.{1,300}OPR\/(\d+)\.(\d+)\.(\d+)/,
     family: 'opera',
     minVersion: [
       15,
@@ -201,18 +201,18 @@ export const regexes = [
     ]
   },
   {
-    regex: /PlayBook.+RIM Tablet OS (\d+)\.(\d+)\.(\d+)/,
+    regex: /PlayBook.{1,300}RIM Tablet OS (\d+)\.(\d+)\.(\d+)/,
     family: 'bb'
   },
   {
-    regex: /(Black[bB]erry|BB10).+Version\/(\d+)\.(\d+)\.(\d+)/,
+    regex: /(Black[bB]erry|BB10).{1,300}Version\/(\d+)\.(\d+)\.(\d+)/,
     family: 'bb'
   },
   /**
    * Presto Opera Mobile
    */
   {
-    regex: /Opera\/.+Opera Mobi.+Version\/(\d+)\.(\d+)/,
+    regex: /Opera\/[\d.]+ \([^)]{0,100}Opera Mobi[^)]{0,100}\) Presto\/[\d.]+ Version\/(\d+)\.(\d+)/,
     family: 'op_mob',
     maxVersion: [
       12,
@@ -224,7 +224,7 @@ export const regexes = [
    * Chromium based Opera Mobile
    */
   {
-    regex: /Mobile Safari.+OPR\/(\d+)\.(\d+)\.(\d+)/,
+    regex: /Mobile Safari.{1,300}OPR\/(\d+)\.(\d+)\.(\d+)/,
     family: 'op_mob',
     minVersion: [
       14,
@@ -233,11 +233,11 @@ export const regexes = [
     ]
   },
   {
-    regex: /Android.+Firefox\/(\d+)\.(\d+)(\.(\d+)|)/,
+    regex: /Android.{1,300}Firefox\/(\d+)\.(\d+)(\.(\d+)|)/,
     family: 'and_ff'
   },
   {
-    regex: /Android.+Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)/,
+    regex: /Android.{1,300}Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)/,
     family: 'and_chr'
   },
   {
@@ -245,7 +245,7 @@ export const regexes = [
     family: 'ie_mob'
   },
   {
-    regex: /Android.+(UC? ?Browser|UCWEB|U3)[ /]?(\d+)\.(\d+)\.(\d+)/,
+    regex: /Android.{1,300}(UC? ?Browser|UCWEB|U3)[ /]?(\d+)\.(\d+)\.(\d+)/,
     family: 'and_uc'
   },
   {
@@ -253,7 +253,7 @@ export const regexes = [
     family: 'samsung'
   },
   {
-    regex: /Android.+MQQBrowser\/(\d+)(\.(\d+)|)(\.(\d+)|)/,
+    regex: /Android.{1,300}MQQBrowser\/(\d+)(\.(\d+)|)(\.(\d+)|)/,
     family: 'and_qq'
   },
   {
