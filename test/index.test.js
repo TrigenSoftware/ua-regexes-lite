@@ -82,7 +82,7 @@ function putVersion(regex, parts) {
 /**
  * @param {RegExp} regex - Regex with version parts.
  * @param {string} ua - Useragent.
- * @returns {{ parts: (string | undefined)[], end: number } | null} Version parts and the end of the version in the useragent.
+ * @returns {{ parts: (string | undefined)[], starts: (number | undefined)[], end: number } | null} Version parts, their starts and the end of the version in the useragent.
  */
 function findVersion(regex, ua) {
   let i = 0
@@ -92,9 +92,12 @@ function findVersion(regex, ua) {
     return null
   }
 
+  const indices = Object.values(match.indices.groups)
+
   return {
     parts: Object.values(match.groups),
-    end: Math.max(...Object.values(match.indices.groups).filter(Boolean).map(([, end]) => end))
+    starts: indices.map(index => index?.[0]),
+    end: Math.max(...indices.filter(Boolean).map(([, end]) => end))
   }
 }
 
@@ -142,6 +145,32 @@ describe('regexes', () => {
 
           // The version at the end of a regex is bounded where it's put in
           ok(!match || match.index > end || match.index + match[0].length <= end)
+        })
+
+        if (version.parts.length < 3) {
+          continue
+        }
+
+        it(`${getRegexId(regex)} should not take the digits of a skipped version part for the next one in ${ua}`, () => {
+          const { parts, starts } = version
+
+          for (let i = 1; i < parts.length - 1; i++) {
+            const start = starts[i]
+
+            if (start === undefined) {
+              continue
+            }
+
+            // Another value skips the part if it's optional, and the next part gets its digits
+            const match = putVersion(regex.regex, [
+              ...parts.slice(0, i),
+              parts[i] === '0' ? '1' : '0',
+              parts[i],
+              ...parts.slice(i + 2)
+            ]).exec(ua)
+
+            ok(!match || match.index > start || match.index + match[0].length <= start, `Part ${i}`)
+          }
         })
       }
     }

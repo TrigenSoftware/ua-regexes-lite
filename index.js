@@ -8,6 +8,11 @@
  * `(?!ab)` is `($|[^a]|a($|[^b]))`.
  */
 
+/**
+ * Optional version parts are nested, `(\.(\d+)(\.(\d+)|)|)`, not consecutive, `(\.(\d+)|)(\.(\d+)|)`,
+ * so when versions are put in place of `(\d+)`, the next part can't take the digits of a skipped one.
+ */
+
 /** @type {UserAgentRegex[]} */
 export const regexes = [
   {
@@ -186,7 +191,7 @@ export const regexes = [
     ]
   },
   {
-    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|)/,
+    regex: /Android:?[ /-](\d+)(\.(\d+)(\.(\d+)|)|)/,
     family: 'android'
   },
   /**
@@ -194,7 +199,7 @@ export const regexes = [
    * The part after `;` is spelled out `(?! ARM; Trident)`.
    */
   {
-    regex: /Android:?[ /-](\d+)(\.(\d+)|)(\.(\d+)|);($|[^ ]| ($|[^A]|A($|[^R]|R($|[^M]|M($|[^;]|;($|[^ ]| ($|[^T]|T($|[^r]|r($|[^i]|i($|[^d]|d($|[^e]|e($|[^n]|n($|[^t])))))))))))))/,
+    regex: /Android:?[ /-](\d+)(\.(\d+)(\.(\d+)|)|);($|[^ ]| ($|[^A]|A($|[^R]|R($|[^M]|M($|[^;]|;($|[^ ]| ($|[^T]|T($|[^r]|r($|[^i]|i($|[^d]|d($|[^e]|e($|[^n]|n($|[^t])))))))))))))/,
     family: 'android',
     version: [
       4,
@@ -255,11 +260,11 @@ export const regexes = [
     family: 'samsung'
   },
   {
-    regex: /Android.{1,300}MQQBrowser\/(\d+)(\.(\d+)|)(\.(\d+)|)/,
+    regex: /Android.{1,300}MQQBrowser\/(\d+)(\.(\d+)(\.(\d+)|)|)/,
     family: 'and_qq'
   },
   {
-    regex: /baidubrowser[/\s](\d+)(\.(\d+)|)(\.(\d+)|)/,
+    regex: /baidubrowser[/\s](\d+)(\.(\d+)(\.(\d+)|)|)/,
     family: 'baidu'
   },
   {
