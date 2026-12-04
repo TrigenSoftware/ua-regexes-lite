@@ -75,9 +75,11 @@ export const regexes = [
    * Ignore Edge with EdgeHTML engine:
    * it puts `Edge/<version>` right after `Safari/<version>`.
    * The part after `Safari\/` is spelled out `(?![\d.]+ Edge\/)`.
+   * The rest of the version follows the patch only, and then comes the end or not a digit and not a dot,
+   * so the version parts can't run on into longer numbers when versions are put in place of `(\d+)`.
    */
   {
-    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)|)(\.[\d.]*$|.{0,300}Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
+    regex: /Chrom(ium|e)\/(\d+)\.(\d+)(\.(\d+)(\.[\d.]*|)|)($|[^\d.].{0,299}Safari\/($|[^\d.]|[\d.]+($|[^\d. ]| ($|[^E]|E($|[^d]|d($|[^g]|g($|[^e]|e($|[^/]))))))))/,
     family: 'chrome',
     maxVersion: [
       70,
