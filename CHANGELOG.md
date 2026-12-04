@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.1](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.3.0...v1.3.1) (2026-12-04)
+
+### Bug Fixes
+
+* bound the version in the regex of chrome up to 70 ([#68](https://github.com/TrigenSoftware/ua-regexes-lite/issues/68)) ([84dacd5](https://github.com/TrigenSoftware/ua-regexes-lite/commit/84dacd58c54740bfcc4595df3cccaf7a8a19dbc1))
+
 ## [1.3.0](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.2.1...v1.3.0) (2026-12-03)
 
 ### Features
