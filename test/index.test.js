@@ -67,6 +67,37 @@ function measure(regex, input) {
   return best
 }
 
+/**
+ * Put version parts in place of `(\d+)`, like browserslist-useragent-regexp does.
+ * @param {RegExp} regex - Regex with version parts.
+ * @param {(string | undefined)[]} parts - Version parts, `undefined` keeps the pattern.
+ * @returns {RegExp} Regex with the version.
+ */
+function putVersion(regex, parts) {
+  let i = 0
+
+  return new RegExp(regex.source.replaceAll('(\\d+)', pattern => parts[i++] ?? pattern))
+}
+
+/**
+ * @param {RegExp} regex - Regex with version parts.
+ * @param {string} ua - Useragent.
+ * @returns {{ parts: (string | undefined)[], end: number } | null} Version parts and the end of the version in the useragent.
+ */
+function findVersion(regex, ua) {
+  let i = 0
+  const match = new RegExp(regex.source.replaceAll('(\\d+)', () => `(?<v${i++}>\\d+)`), 'd').exec(ua)
+
+  if (!match?.groups) {
+    return null
+  }
+
+  return {
+    parts: Object.values(match.groups),
+    end: Math.max(...Object.values(match.indices.groups).filter(Boolean).map(([, end]) => end))
+  }
+}
+
 describe('regexes', () => {
   for (const { name, compile } of engines) {
     describe(name, () => {
@@ -93,6 +124,26 @@ describe('regexes', () => {
           ok(time < timeBudget, `${JSON.stringify(chunks)}: ${time.toFixed(1)} ms`)
         }
       })
+    }
+  })
+
+  describe('versions', () => {
+    for (const { ua } of useragents) {
+      for (const regex of regexes) {
+        const version = !regex.version && findVersion(regex.regex, ua)
+
+        if (!version) {
+          continue
+        }
+
+        it(`${getRegexId(regex)} should not take a digit after the version of ${ua}`, () => {
+          const { parts, end } = version
+          const match = putVersion(regex.regex, parts).exec(`${ua.slice(0, end)}1${ua.slice(end)}`)
+
+          // The version at the end of a regex is bounded where it's put in
+          ok(!match || match.index > end || match.index + match[0].length <= end)
+        })
+      }
     }
   })
 })
