@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.3](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.3.2...v1.3.3) (2026-12-05)
+
+### Bug Fixes
+
+* read the version parts caniuse names ([#72](https://github.com/TrigenSoftware/ua-regexes-lite/issues/72)) ([7fcb611](https://github.com/TrigenSoftware/ua-regexes-lite/commit/7fcb6114a38a30abcf02e7fde555ab721b2be7af))
+
 ## [1.3.2](https://github.com/TrigenSoftware/ua-regexes-lite/compare/v1.3.1...v1.3.2) (2026-12-04)
 
 ### Bug Fixes
