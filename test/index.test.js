@@ -139,13 +139,16 @@ describe('regexes', () => {
           continue
         }
 
-        it(`${getRegexId(regex)} should not take a digit after the version of ${ua}`, () => {
-          const { parts, end } = version
-          const match = putVersion(regex.regex, parts).exec(`${ua.slice(0, end)}1${ua.slice(end)}`)
+        // A part read by its first digit, `(\d+)\d`, is followed by its other digit
+        if (!regex.regex.source.includes('(\\d+)\\d')) {
+          it(`${getRegexId(regex)} should not take a digit after the version of ${ua}`, () => {
+            const { parts, end } = version
+            const match = putVersion(regex.regex, parts).exec(`${ua.slice(0, end)}1${ua.slice(end)}`)
 
-          // The version at the end of a regex is bounded where it's put in
-          ok(!match || match.index > end || match.index + match[0].length <= end)
-        })
+            // The version at the end of a regex is bounded where it's put in
+            ok(!match || match.index > end || match.index + match[0].length <= end)
+          })
+        }
 
         if (version.parts.length < 3) {
           continue
@@ -173,6 +176,28 @@ describe('regexes', () => {
           }
         })
       }
+    }
+  })
+
+  describe('caniuse versions', () => {
+    // Useragents have numbers caniuse doesn't name: builds, and the second digit of Presto Opera minors
+    const cases = [
+      ['opera@<=12.15.0', 'Opera/9.80 (Macintosh; Intel Mac OS X 10.6.8) Presto/2.12.388 Version/12.15', ['12', '1']],
+      ['opera@<=12.15.0', 'Opera/9.80 (Windows NT 6.1; WOW64; U; en) Presto/2.10.289 Version/12.00', ['12', '0']],
+      ['op_mob@<=12.16.0', 'Opera/9.80 (S60; SymbOS; Opera Mobi/SYB-1107071606; U; en) Presto/2.8.149 Version/11.10', ['11', '1']],
+      ['op_mob@<=12.16.0', 'Opera/12.02 (Android 4.1; Linux; Opera Mobi/ADR-1111101157; U; en-US) Presto/2.9.201 Version/12.02', ['12', '0']],
+      ['edge@<=18', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18363', ['18']],
+      ['bb', 'Mozilla/5.0 (BlackBerry; U; BlackBerry 9900; en) AppleWebKit/534.11+ (KHTML, like Gecko) Version/7.1.0.346 Mobile Safari/534.11+', ['7']],
+      ['bb', 'Mozilla/5.0 (BB10; Touch) AppleWebKit/537.35+ (KHTML, like Gecko) Version/10.3.3.3216 Mobile Safari/537.35+', ['10']],
+      ['op_mob@>=14.0.0', 'Mozilla/5.0 (Linux; Android 12; Pixel 3a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.97 Mobile Safari/ 537.36 OPR/71.3.3718.67322', ['71']]
+    ]
+
+    for (const [id, ua, parts] of cases) {
+      it(`${id} should read ${parts.join('.')} from ${ua}`, () => {
+        const regex = regexes.find(regex => getRegexId(regex) === id && regex.regex.test(ua))
+
+        deepEqual(findVersion(regex.regex, ua)?.parts, parts)
+      })
     }
   })
 })
