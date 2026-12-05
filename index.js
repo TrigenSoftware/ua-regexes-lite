@@ -13,6 +13,11 @@
  * so when versions are put in place of `(\d+)`, the next part can't take the digits of a skipped one.
  */
 
+/**
+ * Version parts are the ones caniuse names: numbers it doesn't name, like builds, aren't read,
+ * and a minor of Presto Opera, which has two digits, is read by its first digit, `(\d+)\d(\D|$)`.
+ */
+
 /** @type {UserAgentRegex[]} */
 export const regexes = [
   {
@@ -64,6 +69,18 @@ export const regexes = [
       0
     ]
   },
+  /**
+   * EdgeHTML Edge, the number after the major is a build
+   */
+  {
+    regex: /Edge\/(\d+)\.\d+/,
+    family: 'edge',
+    maxVersion: [
+      18,
+      Infinity,
+      Infinity
+    ]
+  },
   {
     regex: /Edge?\/(\d+)\.(\d+)(\.(\d+)|)/,
     family: 'edge'
@@ -105,7 +122,7 @@ export const regexes = [
    * Presto Opera
    */
   {
-    regex: /Opera\/9\.80.{1,300}Version\/(\d+)\.(\d+)(\.(\d+)|)/,
+    regex: /Opera\/9\.80.{1,300}Version\/(\d+)\.(\d+)\d(\D|$)/,
     family: 'opera',
     maxVersion: [
       12,
@@ -212,14 +229,14 @@ export const regexes = [
     family: 'bb'
   },
   {
-    regex: /(Black[bB]erry|BB10).{1,300}Version\/(\d+)\.(\d+)\.(\d+)/,
+    regex: /(Black[bB]erry|BB10).{1,300}Version\/(\d+)\.\d+\.\d+/,
     family: 'bb'
   },
   /**
    * Presto Opera Mobile
    */
   {
-    regex: /Opera\/[\d.]+ \([^)]{0,100}Opera Mobi[^)]{0,100}\) Presto\/[\d.]+ Version\/(\d+)\.(\d+)/,
+    regex: /Opera\/[\d.]+ \([^)]{0,100}Opera Mobi[^)]{0,100}\) Presto\/[\d.]+ Version\/(\d+)\.(\d+)\d(\D|$)/,
     family: 'op_mob',
     maxVersion: [
       12,
@@ -231,7 +248,7 @@ export const regexes = [
    * Chromium based Opera Mobile
    */
   {
-    regex: /Mobile Safari.{1,300}OPR\/(\d+)\.(\d+)\.(\d+)/,
+    regex: /Mobile Safari.{1,300}OPR\/(\d+)\.\d+\.\d+/,
     family: 'op_mob',
     minVersion: [
       14,

@@ -82,15 +82,24 @@ export const useragents = [
    */
   {
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36 Edge/15.15063',
-    regex: ['edge', 'chrome']
+    regex: [
+      'edge@<=18',
+      'edge',
+      'chrome'
+    ]
   },
   {
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.18363',
-    regex: ['edge', 'chrome']
+    regex: [
+      'edge@<=18',
+      'edge',
+      'chrome'
+    ]
   },
   {
     ua: 'Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Mobile Safari/537.36 Edge/15.15063',
     regex: [
+      'edge@<=18',
       'edge',
       'chrome',
       'android',
@@ -103,7 +112,11 @@ export const useragents = [
    */
   {
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.140 Safari/537.36 Edge/17.17134 PTST/180809.120801',
-    regex: ['edge', 'chrome']
+    regex: [
+      'edge@<=18',
+      'edge',
+      'chrome'
+    ]
   },
   /**
    * Edge on Chromium
